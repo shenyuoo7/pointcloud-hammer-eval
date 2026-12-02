@@ -1,8 +1,26 @@
-# 从三维点云学习灵巧手持锤敲钉策略
+# 灵巧手敲钉任务点云遮挡对照样本生成系统
 
-机器人操作研发人员要判断灵巧手能否从单视角深度观测中抓起并控制工具。整体分数难以区分没抓稳、对不准或动作超时。
+为 DP3 灵巧手策略构造局部视野受阻的观测样本。以同一帧点云生成原始与遮挡输入，保持点数和手部状态一致，可用于后续控制变量实验。
 
-[代码、样例和运行方式](portfolio/README.md)
+**[查看核心源码 · `hammer_occlusion.py`](hammer_occlusion.py)**
 
-原工程 https://github.com/YanjieZe/3D-Diffusion-Policy ，对应提交为 `47385d9d6f5bde3f2ebdf2400ecb8261cc9e6b97`。
-需要原工程接口的用例，请检出此版本，将本仓库的 portfolio 目录放在其根目录，再按项目说明运行。
+[test_portfolio.py](test_portfolio.py)
+
+## 快速运行
+
+在本仓库根目录运行。环境要求：Python 3.11 或更高版本。
+
+```sh
+python -m pip install numpy
+python -B -m unittest discover -s . -v
+```
+
+## 验证范围
+
+对一帧合成点云遮去 64 个相邻点，输出仍为 512×3，24 维手部状态逐项一致。用随机种子 7 重做扰动，两次输出的点云逐点相同。
+
+[输入格式、接口说明与更多用法](IMPLEMENTATION.md)
+
+## 接口与来源
+
+接口或数据格式参考 3D-Diffusion-Policy。[来源与对应版本](UPSTREAM.md)
