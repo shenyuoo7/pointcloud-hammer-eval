@@ -2,25 +2,19 @@
 
 为 DP3 灵巧手策略构造局部视野受阻的观测样本。以同一帧点云生成原始与遮挡输入，保持点数和手部状态一致，可用于后续控制变量实验。
 
-**[查看核心源码 · `hammer_occlusion.py`](hammer_occlusion.py)**
+## 系统源码
 
-[test_portfolio.py](test_portfolio.py)
+系统采用 [3D-Diffusion-Policy](https://github.com/YanjieZe/3D-Diffusion-Policy/tree/47385d9d6f5bde3f2ebdf2400ecb8261cc9e6b97) 的源码快照，点击下列目录或文件即可查看实现。
 
-## 快速运行
+- [点云策略与训练](3D-Diffusion-Policy)
+- [训练与评测启动](scripts)
+- [点云可视化](visualizer)
 
-在本仓库根目录运行。环境要求：Python 3.11 或更高版本。
+[原工程构建与运行说明](README.upstream.md)
 
-```sh
-python -m pip install numpy
-python -B -m unittest discover -s . -v
-```
+## 本仓库扩展
 
-## 验证范围
+**[查看核心源码 · `hammer_occlusion.py`](project-extensions/pointcloud-hammer-eval/hammer_occlusion.py)**
 
-对一帧合成点云遮去 64 个相邻点，输出仍为 512×3，24 维手部状态逐项一致。用随机种子 7 重做扰动，两次输出的点云逐点相同。
+[扩展说明、输入样例及运行步骤](project-extensions/pointcloud-hammer-eval/README.md)。运行其中命令前，将当前目录切换到 `project-extensions/pointcloud-hammer-eval`。
 
-[输入格式、接口说明与更多用法](IMPLEMENTATION.md)
-
-## 接口与来源
-
-接口或数据格式参考 3D-Diffusion-Policy。[来源与对应版本](UPSTREAM.md)
