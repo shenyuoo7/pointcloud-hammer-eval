@@ -20,8 +20,4 @@ python -B -m unittest discover -s . -v
 
 - [查看核心源码 · hammer_occlusion.py](project-extensions/pointcloud-hammer-eval/hammer_occlusion.py)
 - [点云策略与训练](3D-Diffusion-Policy) · [训练与评测启动](scripts) · [点云可视化](visualizer)
-- [接口、输入格式与示例](project-extensions/pointcloud-hammer-eval/IMPLEMENTATION.md)
-
-## 开源组件与许可
-
-3D Diffusion Policy 提供点云策略训练与推理。 [3D Diffusion Policy 固定版本](https://github.com/YanjieZe/3D-Diffusion-Policy/tree/47385d9d6f5bde3f2ebdf2400ecb8261cc9e6b97) · [构建文档](README.upstream.md) · [许可说明](LICENSE)
+- [接口、输入格式与示例](project-extensions/pointcloud-hammer-eval/IMPLEMENTATION.md) · [3D Diffusion Policy 工程文档](README.upstream.md)
